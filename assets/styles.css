@@ -375,6 +375,146 @@ main > .section:first-child {
   padding-bottom: 1.25rem;
 }
 
+.video-carousel {
+  margin: 1.25rem 0 1.75rem;
+}
+
+.video-carousel-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.video-carousel-nav button {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  color: inherit;
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.video-carousel-nav button:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.video-carousel-nav button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.video-carousel-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.video-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.video-card {
+  display: flex;
+  flex: 0 0 min(26rem, 100%);
+  flex-direction: column;
+  scroll-snap-align: start;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  color: inherit;
+  text-decoration: none;
+}
+
+.video-card:hover {
+  color: inherit;
+  border-color: var(--ink);
+}
+
+.video-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #111;
+}
+
+.video-card-title {
+  margin: 0.75rem 0.9rem 0.2rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 560;
+}
+
+.video-card-text {
+  margin: 0 0.9rem 0.9rem;
+  color: var(--ink-soft);
+}
+
+.videos {
+  padding-bottom: 4rem;
+}
+
+.videos h1 {
+  margin-top: 2.75rem;
+}
+
+.video + .video {
+  margin-top: 2.75rem;
+}
+
+.video h2 {
+  margin: 1.5rem 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 560;
+}
+
+.video-frame {
+  position: relative;
+  max-width: 40rem;
+  margin: 1rem 0;
+  aspect-ratio: 16 / 9;
+  background: #111;
+}
+
+.video-frame iframe,
+.video-play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-play {
+  padding: 0;
+  cursor: pointer;
+  background: #111;
+  color: #fff;
+  font: inherit;
+}
+
+.video-play img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-play span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.45rem 0.95rem;
+  background: rgb(0 0 0 / 72%);
+  font-weight: 650;
+}
+
 .support .lede {
   max-width: none;
 }
