@@ -44,7 +44,7 @@ export default {
   "videos.description": "Video brevi su come usare Dartopia.",
   "videos.heading": "Video",
   "videos.lede": "Video brevi su come usare Dartopia.",
-  "videos.play": "Play",
+  "videos.play": "Riproduci",
   "videos.appletv": "Ecco Dartopia su Apple TV.",
   "videos.watch": "Guarda su YouTube",
   "videos.previous": "Precedente",
