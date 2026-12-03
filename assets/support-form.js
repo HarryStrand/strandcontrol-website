@@ -1,4 +1,34 @@
 (function () {
+  const carousel = document.querySelector(".video-carousel");
+  if (carousel) {
+    const track = carousel.querySelector(".video-carousel-track");
+    const prev = carousel.querySelector("[data-carousel='prev']");
+    const next = carousel.querySelector("[data-carousel='next']");
+
+    function cardStep() {
+      const card = track.querySelector(".video-card");
+      if (!card) return track.clientWidth;
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return card.getBoundingClientRect().width + gap;
+    }
+
+    function updateCarousel() {
+      const max = track.scrollWidth - track.clientWidth;
+      prev.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft >= max - 1;
+    }
+
+    prev.addEventListener("click", () => {
+      track.scrollBy({ left: -cardStep(), behavior: "smooth" });
+    });
+    next.addEventListener("click", () => {
+      track.scrollBy({ left: cardStep(), behavior: "smooth" });
+    });
+    track.addEventListener("scroll", updateCarousel, { passive: true });
+    window.addEventListener("resize", updateCarousel);
+    updateCarousel();
+  }
+
   const form = document.getElementById("support-form");
   const status = document.getElementById("support-status");
   if (!form || !status) return;
